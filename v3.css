@@ -153,36 +153,19 @@ body{background:var(--white)}
 }
 @media (max-width:1100px) and (orientation:landscape){.mo .story.light .scene img{object-position:100% 50%}}
 
-/* who we serve: she serves, and each person she serves opens in turn */
-.serve .wrap{grid-template-columns:minmax(0,1fr);gap:0}
-.serve-head{max-width:900px}
-.serve-body{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(40px,5vw,72px)}
-.serve-fig{position:relative;max-width:400px;margin:12% auto 0}
-.serve-fig svg{display:block;width:100%;height:auto;max-width:none;overflow:visible}
-.serve-fig img{position:absolute;left:50%;bottom:6%;width:128%;max-width:none;height:auto;transform:translateX(-47%)}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.4vw,52px) clamp(16px,1.8vw,28px)}
-.groups .ph{aspect-ratio:1;overflow:hidden;background:var(--bone)}
-.groups .ph img{width:100%;height:100%;object-fit:cover}
-.groups .hair{height:2px}
-.groups h3{font:600 18px/1.3 var(--body);margin-top:15px}
-.groups p{font-size:15px;line-height:1.55;margin-top:6px}
-.groups .link{margin-top:4px}
-@media (prefers-reduced-motion:no-preference){
-  .groups.rv .ph{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.77,0,.175,1) var(--d,0s)}
-  .groups.rv li.in .ph{clip-path:inset(0)}
-  .groups.rv li>:not(.ph):not(.hair){opacity:0;transform:translateY(10px);transition:opacity .6s ease calc(var(--d,0s) + .5s),transform .7s var(--ease) calc(var(--d,0s) + .5s)}
-  .groups.rv li.in>:not(.ph):not(.hair){opacity:1;transform:none}
-  .groups li:nth-child(3n+2){--d:.14s}.groups li:nth-child(3n){--d:.28s}
-}
-@media (max-width:960px){
-  .serve-body{grid-template-columns:minmax(0,1fr)}
-  .serve-fig{max-width:250px;margin-top:70px}
-  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .groups li:nth-child(n){--d:0s}.groups li:nth-child(2n){--d:.14s}
-}
-@media (max-width:480px){.groups h3{font-size:16.5px}.groups p{font-size:14.5px}}
+/* who we serve: V1's U with two pictures inside it; the six groups as plain lines, each with its link */
+.serve h2{margin-top:0}
+.serve .tiles li{display:flex;flex-direction:column;align-items:flex-start}
+.serve .tiles .link{margin-top:10px}
 
 /* the numbers film */
+/* 12/10: the film is on tan, not charcoal. The stage colour is taken from the rendered floor so the picture has no edge. */
+.film.tan{--film-teal:#0A7173;background:#e8d9c6;color:var(--charcoal)}
+.film-on.tan .film-stage{background:linear-gradient(#e2d3c0,#e7d8c5 32%,#f1e1cd)}
+.tan .film-fig p,.tan .film-copy{color:var(--charcoal)}
+.tan .film-fig small{color:#5f554c}
+.tan .film-glass{border-color:#8d7b66;background:radial-gradient(circle at 35% 30%,rgb(255 255 255/.75),rgb(207 187 163/.35) 60%)}
+.tan .film-tl{background:radial-gradient(circle at 35% 30%,#58c9ca,#0F8B8D 62%)}
 .film-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,52px)}
 .film-pair .film-fig b{font-size:clamp(44px,6vw,104px)}
 .film-s3 .film-tx{grid-template-columns:minmax(0,1fr)}
@@ -210,45 +193,73 @@ body{background:var(--white)}
 .markets .proof p{margin-top:14px}
 @media (max-width:860px){.markets .proof{grid-template-columns:minmax(0,1fr)}}
 
-/* the flywheel: the Target deck's ring in this site's colours; no icons */
-.fly .head{max-width:900px}
-.fly .head .copy{margin-top:18px}
-.fly2{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(36px,4vw,60px)}
-.fly .wheel{aspect-ratio:640/668;max-width:600px;margin-inline:auto}
-.fw-ring{fill:none;stroke:rgb(36 31 33/.22);stroke-width:1.5}
-.fly #trail{stroke-width:4;stroke-linecap:round}
-.fw-node text{font:600 14.5px/1 var(--body);letter-spacing:.16em;fill:var(--charcoal)}
-.fw-node .ring{stroke-width:3}
-.fw-node[data-ring=protect] .ring{stroke:#C99425}
-.fw-core{font:400 64px/1 var(--display);fill:var(--charcoal)}
-.fw-sub{font:600 12.5px/1 var(--body);letter-spacing:.18em;fill:#6d6258}
-.fly .pause{display:none}
-.fly-on .pause{display:flex;margin:14px auto 0}
-.fly-tabs{display:none}
-.fly-on .fly-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(10px,1.2vw,18px)}
-.fly-tabs .stage button{padding:14px 0 16px;font:600 13px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
+/* the flywheel: the Target deck's own wheel (thin ring, four points that fill, the line that travels, the step in the centre),
+   in this site's colours. On a wide screen the page holds still while the four steps pass; elsewhere the steps are tapped. */
+.fly{padding-block:var(--pad)}
+.fly .head{max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,88px);align-items:end}
+.fly .head h2{margin-top:14px}
+.fly .head .sub{margin-top:14px}
+.fly .head .copy{margin:0;font-size:15.5px;line-height:1.6;max-width:36em}
+.fly-stage{position:relative}
+.fly-ghost{display:none}
+.fly2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,4vw,56px);position:relative}
+.fly .wheel{width:min(100%,520px);aspect-ratio:632/612;justify-self:center}
+.fw-ring{fill:none;stroke:#cdbfae;stroke-width:2}
+.fw-arc{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:.75;transition:stroke-dashoffset .9s var(--ease)}
+.fly-pin .fw-arc{transition:none}
+.fw-node circle{fill:#fff;stroke:var(--c);stroke-width:3;transition:fill .5s ease}
+.fw-node.on circle{fill:var(--c)}
+.fw-node text{font:600 15px/1 var(--body);letter-spacing:.2em;fill:#857767;transition:fill .4s}
+.fw-node.on text{fill:var(--charcoal)}
+.fly-on .fw-node{cursor:pointer}
+.fw-core{font:400 58px/1 var(--display);fill:var(--charcoal)}
+.fw-sub{font:600 13px/1 var(--body);letter-spacing:.3em;fill:#8c7c69}
 .fly-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px)}
-.fly-on .fly-panels{grid-template-columns:minmax(0,1fr);gap:0;margin-top:clamp(20px,2.4vw,32px)}
-.fly-on .fly-panel{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s .45s}
-.fly-on .fly-panel.on{visibility:visible;opacity:1;transition:opacity .45s ease}
-.fly-panel .kind{font:600 13px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise)}
-.fly-panel .kind span{color:#6d6258;letter-spacing:.06em;text-transform:none;font-size:14px}
-.fly-panel h3{font:400 clamp(36px,3.8vw,58px)/1.05 var(--display);margin-top:8px}
-.fly-panel dl{margin:clamp(16px,1.8vw,24px) 0 0}
-.fly-panel dl>div{border-top:1px solid rgb(36 31 33/.2);padding:14px 0 16px;display:grid;grid-template-columns:8.2em minmax(0,1fr);column-gap:16px}
+.fly-on .fly-panels{grid-template-columns:minmax(0,1fr);gap:0}
+.fly-on .fly-panel{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .7s var(--ease),visibility 0s .5s}
+.fly-on .fly-panel.on{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--ease)}
+.fly-panel .idx{font:400 clamp(84px,9vw,150px)/.8 var(--display);letter-spacing:-.04em;color:var(--c)}
+.fly-panel .kind{font:600 12px/1.5 var(--body);letter-spacing:.24em;text-transform:uppercase;color:#857767;margin-top:22px}
+.fly-panel h3{font:400 clamp(32px,3.2vw,54px)/1.04 var(--display);margin-top:8px}
+.fly-panel dl{margin:clamp(14px,1.6vw,22px) 0 0;max-width:38em}
+.fly-panel dl>div{border-top:1px solid rgb(36 31 33/.2);padding:12px 0 14px;display:grid;grid-template-columns:8.2em minmax(0,1fr);column-gap:16px}
 .fly-panel dt{font-weight:600;font-size:14px;line-height:1.7}
 .fly-panel dd{grid-column:2;font-size:15.5px;line-height:1.6}
-.fly-panel dd.ex{margin-top:8px;font-size:14.5px;color:#4d4540}
+.fly-panel dd.ex{margin-top:6px;font-size:14.5px;color:#4d4540}
 .fly-panel strong{font-weight:600}
+.fly-steps{display:none}
+.fly-on .fly-steps{display:flex;gap:10px;margin-top:clamp(22px,3vw,40px);position:relative}
+.fly-step{background:none;border:0;padding:0 0 4px;cursor:pointer;color:#857767;font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;text-align:left;min-width:clamp(70px,9vw,128px)}
+.fly-step i{display:block;height:3px;border-radius:3px;background:#d6c9b9;position:relative;overflow:hidden;margin-bottom:10px}
+.fly-step i::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(var(--f,0))}
+.fly-step.on,.fly-step.done{color:var(--charcoal)}
+.fly-step:focus-visible{outline:2px solid var(--turquoise);outline-offset:4px}
 .fly-cap{margin-top:clamp(40px,5vw,72px);padding-top:26px;border-top:1px solid rgb(36 31 33/.2);font-size:clamp(22px,2.2vw,32px);line-height:1.25;max-width:32em}
-@media (max-width:1000px){
-  .fly2{grid-template-columns:minmax(0,1fr)}
-  .fly .wheel{max-width:520px}
-  .fly-panels{grid-template-columns:minmax(0,1fr)}
+/* held in place on a wide screen */
+.fly.fly-pin{overflow:visible;padding-top:0}
+.fly-pin .fly-run{height:calc(100vh - var(--nav) + 190vh);height:calc(100svh - var(--nav) + 190svh)}
+.fly-pin .fly-stage{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;display:flex;align-items:center}
+.fly-pin .fly-stage>.wrap{width:100%;position:relative}
+.fly-pin .fly-ghost{display:block;position:absolute;left:var(--gutter);bottom:-.16em;font-size:min(24vw,38vh);line-height:.8;text-transform:uppercase;letter-spacing:-.02em;color:rgb(36 31 33/.045);white-space:nowrap;pointer-events:none;user-select:none}
+.fly-pin .head h2{font-size:clamp(30px,min(3.6vw,6vh),56px)}
+.fly-pin .fly2{margin-top:clamp(12px,3.4vh,44px)}
+.fly-pin .wheel{width:min(100%,50vh,520px)}
+.fly-pin .fly-panel .idx{font-size:clamp(64px,min(9vw,15vh),150px)}
+.fly-pin .fly-panel .kind{margin-top:clamp(10px,2.2vh,22px)}
+.fly-pin .fly-panel h3{font-size:clamp(28px,min(3.2vw,5.6vh),54px)}
+.fly-pin .fly-steps{margin-top:clamp(12px,3vh,36px)}
+@media (max-width:1100px){
+  .fly .head{grid-template-columns:minmax(0,1fr)}
+  .fly-stage>.wrap{display:flex;flex-direction:column}
+  .fly2{display:contents}
+  .fly .wheel{width:min(100%,460px);margin:clamp(24px,5vw,44px) auto 0}
+  .fly-on .fly-steps{order:1;margin-top:26px;gap:8px}
+  .fly-panels{order:2;grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .fly-step{flex:1;min-width:0}
 }
 @media (max-width:560px){
-  .fw-node text{font-size:20px}.fw-sub{font-size:16px}.fw-core{font-size:66px}
-  .fly-tabs .stage button{font-size:11.5px;letter-spacing:.08em}
+  .fw-node text{font-size:19px;letter-spacing:.14em}.fw-sub{font-size:15px;letter-spacing:.2em}.fw-core{font-size:62px}
+  .fly-step{font-size:10.5px;letter-spacing:.1em}
   .fly-panel dl>div{grid-template-columns:minmax(0,1fr)}
   .fly-panel dd{grid-column:1}
 }
@@ -279,6 +290,7 @@ body{background:var(--white)}
 .bgroup .tiles{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:22px}
 .bgroup .tiles li{display:flex;flex-direction:column;align-items:flex-start}
 .bgroup .tiles span{margin-bottom:8px}
+.btag{font:600 12px/1.4 var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#6d6258;margin-bottom:8px}
 .bgroup .tiles .link{margin-top:auto}
 .bgroup .tiles span span{display:inline;margin:0;font-size:inherit}
 
