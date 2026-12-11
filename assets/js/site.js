@@ -448,3 +448,53 @@ $$('.cn-paths').forEach(function(box){
 if(G&&!calm)$$('.au-gap,.au-org').forEach(function(n){n.classList.add('wait');ScrollTrigger.create({trigger:n,start:'top 72%',once:true,onEnter:function(){n.classList.add('go')}})});
 addEventListener('beforeprint',function(){$$('img[loading=lazy]').forEach(function(i){i.loading='eager'})});
 })();
+
+/* ------------------------------------------------ The numbers, V1's movement: the balls count what the words say, tied to the scroll.
+   30 balls = $30 trillion. Then 100 balls = 100%: 39.2 turn turquoise, then only 6.2 stay. Without motion the words simply sit on the page. */
+(function(){
+var d=document,sec=d.querySelector('.au-balls');
+if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;
+var stage=sec.querySelector('.au-balls-stage'),cv=d.createElement('canvas'),key=d.createElement('p'),cx=cv.getContext('2d');if(!cx)return;
+cv.setAttribute('aria-hidden','true');key.className='au-ball-key';key.setAttribute('aria-hidden','true');stage.appendChild(cv);stage.appendChild(key);sec.classList.add('on');
+var N=100,W=0,H=0,dpr=1,small=false,seed=5;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+var far=[];for(var i=0;i<N;i++)far.push({x:(rnd()<.5?-1:1)*(1.1+rnd()*1.3),z:rnd()*14-2});
+function sprite(stops,rim){var c=d.createElement('canvas');c.width=c.height=160;var g=c.getContext('2d'),r=g.createRadialGradient(58,48,6,80,80,78);
+  stops.forEach(function(s){r.addColorStop(s[0],s[1])});g.fillStyle=r;g.beginPath();g.arc(80,80,78,0,6.2832);g.fill();
+  g.strokeStyle=rim;g.lineWidth=1.5;g.stroke();
+  var b=g.createRadialGradient(80,150,4,80,150,60);b.addColorStop(0,'rgba(255,255,255,.35)');b.addColorStop(1,'rgba(255,255,255,0)');g.globalCompositeOperation='source-atop';g.fillStyle=b;g.fillRect(0,0,160,160);return c}
+var pearl=sprite([[0,'#fff'],[.4,'#F3ECE2'],[.8,'#D9CCBB'],[1,'#B9A996']],'rgba(165,148,128,.6)'),teal=sprite([[0,'#BDF0EE'],[.28,'#2FB3B5'],[.72,'#0F8B8D'],[1,'#075F61']],'rgba(7,95,97,.5)');
+function size(){W=stage.clientWidth;H=stage.clientHeight;small=W<760;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr}
+function cl(v){return v<0?0:v>1?1:v}function ez(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function lay(i,cols,rows,n){var c=Math.floor(i/rows),r=i%rows;return {x:(c-(cols-1)/2)*1.2,z:r*1.25,on:i<n}}
+var D=14,CH=14,wA,wB;
+function scale(cols,rows){var depth=(rows-1)*1.25;return Math.min(.88*W/(cols*1.2),(small?.44:.5)*H/(CH*(1-D/(D+depth))+1.4),small?58:66)}
+function paint(){
+  var r=sec.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).top)||0,span=sec.offsetHeight-stage.offsetHeight,t=span>0?cl((top-r.top)/span):0;
+  var a=small?[6,5]:[10,3],b=small?[10,10]:[20,5],sA=scale(a[0],a[1]),sB=scale(b[0],b[1]);
+  var gather=cl((t+.06)/.2),fill=cl((t-.17)/.14),re=cl((t-.42)/.18),up=cl((t-.6)/.06),down=cl((t-.76)/.12);
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  var s=sA+(sB-sA)*ez(re),F=s*D,y0=H*.9-CH*s,list=[],lit=30+(39.2-30)*up-(39.2-6.2)*ez(down);
+  for(var i=0;i<N;i++){
+    var A=lay(i,a[0],a[1],30),B=lay(i,b[0],b[1],N),edge=W/2/s,x,z,al;
+    if(i<30){var g=ez(cl((gather-(i%7)*.03)/.82)),fx=far[i].x*edge*1.4;x=fx+(A.x-fx)*g;z=far[i].z+(A.z-far[i].z)*g}
+    else{x=far[i].x*edge*1.6;z=B.z}
+    var q=ez(cl((re-(i%9)*.02)/.84));x+=(B.x-x)*q;z+=(B.z-z)*q;z=Math.max(-3,z);
+    al=t<.6?(i<30?cl(fill*30-i):0):cl(lit-i);
+    list.push({x:x,z:z,al:al});
+  }
+  list.sort(function(p,q){return q.z-p.z});
+  list.forEach(function(p){var k=F/(D+p.z),X=W/2+p.x*k,Y=y0+CH*k-.5*k,R=.5*k;if(X<-R||X>W+R)return;
+    var gr=cx.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,'rgba(60,45,35,.26)');gr.addColorStop(1,'rgba(60,45,35,0)');
+    cx.save();cx.translate(X+R*.12,Y+R*.95);cx.scale(1.15,.34);cx.fillStyle=gr;cx.beginPath();cx.arc(0,0,R,0,6.2832);cx.fill();cx.restore();
+    cx.drawImage(pearl,X-R,Y-R,R*2,R*2);if(p.al>0){cx.globalAlpha=p.al;cx.drawImage(teal,X-R,Y-R,R*2,R*2);cx.globalAlpha=1}});
+  sec.classList.toggle('a',t<.46);sec.classList.toggle('b',t>=.5);sec.classList.toggle('b1',t>=.6&&t<.8);sec.classList.toggle('b2',t>=.8);
+  var kt=t<.48?'1 ball = $1 trillion':t<.78?'1 ball = 1% of U.S. firms':'1 ball = 1% of the revenue';if(key.textContent!==kt)key.textContent=kt;
+}
+var busy=false,live=false;function ask(){if(live&&!busy){busy=true;requestAnimationFrame(function(){busy=false;paint()})}}
+size();paint();
+new IntersectionObserver(function(e){live=e[0].isIntersecting;ask()},{rootMargin:'20% 0px'}).observe(sec);
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',function(){size();paint()});addEventListener('load',function(){size();paint()});
+})();
+/* Micro Masterclasses page: choose a skill */
+(function(){var b=[].slice.call(document.querySelectorAll('.m-filter button')),rows=[].slice.call(document.querySelectorAll('.m-rows li')),none=document.querySelector('.m-none');
+b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f,n=0;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});rows.forEach(function(r){r.hidden=!!f&&r.dataset.skill!==f;if(!r.hidden)n++});none.hidden=n>0})})})();
