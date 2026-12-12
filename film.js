@@ -1,6 +1,7 @@
-/* The numbers film: the picture follows the scroll. The spheres have one job: they count what the words say.
-   Without this script, with motion turned off, or on a data-saving connection, the page keeps its three still pictures.
-   The figures are never counted up: each one is shown whole, beside its source. */
+/* The numbers film: the picture follows the scroll. Three transitions on one screen (12/12 deck): the first two keep the spheres
+   as their picture (their figures are pending); the third is the FY2031 plan target, built up in nine steps.
+   The counter shows each running total and nothing in between: it moves one whole step at a time, as its bar rises.
+   Without this script, with motion turned off, or on a data-saving connection, the page keeps its stills and the whole chart. */
 (function(){
 var film=document.querySelector('.film');if(!film)return;
 var conn=navigator.connection;
@@ -8,12 +9,13 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches||(conn&&conn.saveData)|
 var $=function(s){return film.querySelector(s)};
 var stage=$('.film-stage'),cv=$('canvas'),cx=cv&&cv.getContext('2d');if(!stage||!cx)return;
 
-/* the scroll, in hundredths of a screen: a clip plays across its length, a hold rests on the last picture */
-var CLIPS=['gather','fill','reform','own','earn','steps','gapfill'];
-var SEG=[['gather',80],['hold',15],['fill',60],['hold',35],['reform',80],['hold',10],['own',55],['hold',30],['earn',55],['hold',35],['steps',75],['gapfill',65],['hold',40]];
+/* the scroll, in hundredths of a screen: a clip plays across its length, a hold rests on the last picture, the count raises the bars */
+var CLIPS=['gather','fill','reform','own','earn'];
+var SEG=[['gather',80],['hold',15],['fill',60],['hold',35],['reform',80],['hold',10],['own',55],['hold',30],['earn',55],['hold',35],['count',150],['hold',45]];
 var small=matchMedia('(max-width:760px)').matches,pre=small?'m-':'d-';
 var counts=(film.getAttribute(small?'data-m':'data-d')||'').split(',').map(Number),N={},ok=true;
 CLIPS.forEach(function(k,i){N[k]=counts[i];if(!(N[k]>1))ok=false});if(!ok)return;
+var STEPS=(film.getAttribute('data-steps')||'').split(',').map(Number).filter(function(v){return v>0});
 if(small){cv.width=560;cv.height=315}
 var at=0,start={},len={};
 SEG.forEach(function(s){s[2]=at;if(s[0]!=='hold'){start[s[0]]=at;len[s[0]]=s[1]}at+=s[1]});
@@ -32,27 +34,29 @@ function best(k,i){                               /* the frame asked for, or the
   for(var c=CLIPS.indexOf(k);c>=0;c--){var a=imgs[CLIPS[c]];for(var j=c===CLIPS.indexOf(k)?i:N[CLIPS[c]]-1;j>=0;j--)if(a[j])return a[j]}
   return null}
 
-var el={s1:$('.film-s1'),s2:$('.film-s2'),s3:$('.film-s3'),f1:$('.film-f1'),f2:$('.film-f2'),f3:$('.film-f3'),k1:$('.film-k1'),k2:$('.film-k2'),
-  u1:$('.film-u1'),u2:$('.film-u2'),t2:$('.film-t2'),t3:$('.film-t3')};
+var el={s1:$('.film-s1'),s2:$('.film-s2'),s3:$('.film-s3'),f1:$('.film-f1'),f2:$('.film-f2'),count:$('.film-count')};
+var bars=[].slice.call(film.querySelectorAll('.film-bars li'));
 function on(e,v){if(e)e.classList.toggle('on',!!v)}
 function cl(v){return v<0?0:v>1?1:v}
-var topOff=0,shown=null;
+var topOff=0,shown=null,step=-1;
 function measure(){topOff=parseFloat(getComputedStyle(stage).top)||0}
 function paint(){
   var span=film.offsetHeight-stage.offsetHeight,t=span>0?cl((topOff-film.getBoundingClientRect().top)/span)*TOTAL:0;
   var clip=CLIPS[0],f=0,last=CLIPS[0];
-  for(var i=0;i<SEG.length;i++){var s=SEG[i];if(s[0]!=='hold')last=s[0];
-    if(t>=s[2]&&(t<s[2]+s[1]||i===SEG.length-1)){clip=last;f=s[0]==='hold'?N[clip]-1:Math.min(N[clip]-1,Math.round((t-s[2])/s[1]*(N[clip]-1)));break}}
+  for(var i=0;i<SEG.length;i++){var s=SEG[i],isClip=CLIPS.indexOf(s[0])>=0;if(isClip)last=s[0];
+    if(t>=s[2]&&(t<s[2]+s[1]||i===SEG.length-1)){clip=last;f=isClip?Math.min(N[clip]-1,Math.round((t-s[2])/s[1]*(N[clip]-1))):N[clip]-1;break}}
   if(begun&&!imgs[clip][f])first(clip,f);
   var im=best(clip,f);if(im&&im!==shown){cx.drawImage(im,0,0,cv.width,cv.height);shown=im}
 
   function p(k){return cl((t-start[k])/len[k])}
-  var g=p('gather'),rf=p('reform'),ow=p('own'),er=p('earn'),st=p('steps');
+  var g=p('gather'),rf=p('reform'),ow=p('own'),ct=(t-start.count)/len.count;
   on(el.s1,rf<.2);on(el.f1,g>.5);
-  on(el.k1,g>.9&&rf<.12);on(el.u1,g>.9);
-  on(el.s2,rf>=.2&&st<.3);on(el.f2,ow>.5);on(el.f3,er>.5);
-  on(el.k2,rf>.96&&st<.1);on(el.u2,rf>.96);on(el.t2,ow>.05&&er<.05);on(el.t3,er>=.05);
-  on(el.s3,st>=.45);
+  on(el.s2,rf>=.2&&ct<=0);on(el.f2,ow>.5);
+  on(el.s3,ct>.02);film.classList.toggle('film-s3-on',ct>0);
+  /* one step for each eighth of the count, so the ninth bar lands with a little scroll to spare */
+  var n=ct<=.02?0:Math.min(STEPS.length,1+Math.floor((ct-.02)/.085));
+  if(n!==step){step=n;bars.forEach(function(b,j){b.classList.toggle('up',j<n);b.classList.toggle('now',j===n-1)});
+    if(el.count&&n)el.count.textContent='$'+STEPS[n-1]+'M'}
 }
 var tick=false,live=false;
 function ask(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;paint()})}}

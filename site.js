@@ -208,7 +208,8 @@ $$('.cn-paths').forEach(function(box){
 (function(){
   var bar=$('.m-prog');if(bar){var tk=false;var set=function(){tk=false;var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};
     addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(set)}},{passive:true});set()}
-  var fb=$$('.m-filter button'),rows=$$('.m-rows li'),none=$('.m-none');
+  /* 12/12: the skills filter the experts (each card carries the skill they teach); a skill no one teaches yet says so */
+  var fb=$$('.m-filter button'),rows=$$('.m-faces li[data-skill]'),none=$('.m-none');
   fb.forEach(function(b){b.addEventListener('click',function(){
     var k=b.dataset.f,n=0;fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     rows.forEach(function(r){var on=!k||r.dataset.skill===k;r.hidden=!on;if(on){n++;r.classList.add('in')}});
