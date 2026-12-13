@@ -50,7 +50,7 @@ mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',smal
   d.addEventListener('click',ab);
 
   /* 1b. Value story: each picture opens, like the doorway, as its words are read; it opens on the woman in it */
-  var story=$('.story'),sc=$$('.story .scene'),lines=$$('.say-l'),cxs=small&&innerHeight>innerWidth?[.5,.5,.5]:[.72,.75,.75];
+  var story=$('.story'),sc=$$('.story .scene'),lines=$$('.say-l'),cxs=[.5,.5,.5];           /* each woman stands in the middle of her picture's panel (v3.css) */
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function door2(el,p,c){
     el.classList.toggle('open',p>0);if(p<=0)return;

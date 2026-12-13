@@ -128,28 +128,35 @@ body{background:var(--white)}
 .hero-white .hero-u [fill="#241F21"]{fill:#fff}
 
 /* ---------------- 2 Who we are: the U opens on the three women; the picture fills the section (12/13) ----------------
-   The words sit on the plain studio wall to the left. The section takes the wall's colour, so the wall runs on past the picture's
-   edges wherever the screen is a different shape from the picture. On a wide screen the women stand bottom right, as tall as the
-   section allows while staying clear of the words (they start 49.2% of the way across the picture: 1 - .492 = .508, x2 = 1.016).
+   Nelson 12/13: "bigger, taking up the whole section, with room on the left for the text", then "you can still make them bigger".
+   The words sit on the plain studio wall to the left; the section takes the wall's colour, so the wall runs on past the picture's
+   edges. The picture is placed by the women in it: they span 49% to 97% of its width (.48 x 2 = .96 of its height), their heads
+   start 28% down and the ball ends 85% down. They are as big as the room right of the words allows (--g clear of the words, --mr
+   from the right edge); the empty wall above them is cropped first, keeping the heads 6% below the top, and the ball is never cut.
+   --t0 is the top the menu bar leaves clear (on small screens the section runs under it).
    Phones and tablets held upright get the tall version of the same picture: words above, the women below. */
 .door.tan{background:#B68A64}
 .door::after{display:none}
 .door .label{color:var(--charcoal)}
-.door{--fs:clamp(30px,3.1vw,50px);--tw:min(calc(11.5*var(--fs)),calc((min(100vw,1360px) - 2*var(--gutter))*.4));--tr:calc(max(0px,(100vw - 1360px)/2) + var(--gutter) + var(--tw))}
+.door{--fs:clamp(28px,2.5vw,42px);--tw:min(calc(9.5*var(--fs)),calc((min(100vw,1360px) - 2*var(--gutter))*.34));
+  --tr:calc(max(0px,(100vw - 1360px)/2) + var(--gutter) + var(--tw));--g:max(24px,2vw);--mr:max(12px,1.2vw);--t0:0px}
+.mo.small .door{--t0:var(--nav)}
 .door .big.mission,.mo.small .door .big.mission{font-size:var(--fs);line-height:1.12;max-width:var(--tw)}
 .door .big.mission .beat{display:inline}
-.door-pic{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.door-pic img{position:absolute;right:0;bottom:0;width:auto;max-width:none;height:min(100%,calc((100vw - var(--tr) - max(36px,3vw))/1.016));
+.door-pic{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size}
+.door-pic img{position:absolute;width:auto;max-width:none;
+  --u:calc(100cqh - var(--t0));--h:min(calc((100vw - var(--tr) - var(--g) - var(--mr))/.96),calc(var(--u)*.89/.57));
+  height:var(--h);right:calc(var(--mr) - .06*var(--h));top:max(calc(100cqh - var(--h)),calc(var(--t0) + .06*var(--u) - .28*var(--h)));
   -webkit-mask-image:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9%);mask-composite:intersect}
 html:not(.mo) .door{min-height:max(560px,calc(100svh - var(--nav)));display:grid;align-items:center}
 html:not(.mo) .door .wrap{width:100%}            /* a grid item with auto margins shrinks to its words and centres; keep it full width */
 @media (max-width:1100px) and (orientation:landscape){
-  .door{--fs:clamp(24px,3.3vw,40px);--tw:min(calc(12*var(--fs)),calc((100vw - 2*var(--gutter))*.44))}
+  .door{--fs:clamp(22px,2.9vw,36px);--tw:min(calc(10*var(--fs)),calc((100vw - 2*var(--gutter))*.38))}
 }
 @media (max-width:1100px) and (orientation:portrait){
   .door .big.mission,.mo.small .door .big.mission{font-size:clamp(26px,6.6vw,44px);max-width:none}
-  .door-pic img{left:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(#0000,#000 9%);mask-image:linear-gradient(#0000,#000 9%)}
+  .door-pic img{top:auto;right:auto;bottom:0;left:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(#0000,#000 9%);mask-image:linear-gradient(#0000,#000 9%)}
   html:not(.mo) .door{min-height:max(640px,100svh);align-items:start}
 }
 .who{padding-block:clamp(40px,5vw,80px) var(--pad)}
@@ -166,21 +173,25 @@ html:not(.mo) .door .wrap{width:100%}            /* a grid item with auto margin
 .mo .story.tan .wrap{max-width:none;padding-inline:max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter)))}
 .story.tan .sub{max-width:34ch}
 .story.tan .say-in{max-width:16ch}
-/* the words sit on the page (12/13: Nelson, hard to read on the photos): the left of each picture fades into the tan behind the
-   words, and the fade ends where the words end (6.6 times the big lines' type size past the margin), before the woman in it */
-.mo .story.tan .story-stage::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  --tx:calc(max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter))) + 6.6*clamp(50px,5vw,92px));
-  background:linear-gradient(90deg,rgb(239 229 214/.9),rgb(239 229 214/.86) calc(var(--tx) - 3vw),rgb(239 229 214/0) calc(var(--tx) + 5vw))}
-@media (max-width:1100px) and (orientation:landscape){.mo .story.tan .story-stage::before{--tx:calc(var(--gutter) + 6.6*min(5vw,10vh))}}
-@media (max-width:1100px) and (orientation:portrait){.mo .story.tan .story-stage::before{display:none}}
+/* the words sit on the plain tan page and each picture starts at a clean edge beside them (12/13: Nelson, "the text is hard
+   to read on this background", then "i do not like the transparency gradient"). The edge (--px) is where the longest line,
+   "and in culture.", ends (6.6 times its type size past the margin) plus a gap. The pictures are very wide (2.33:1), so the panel
+   shows under half of each: each is slid so its woman (--u across the picture) stands in the middle of the panel, never past
+   either end of the picture, and opens from there. Phones and tablets held upright keep words above, picture below. */
 .mo .story.tan .say-l{color:#76685b}
 .mo .story.tan .say-l.on{color:var(--charcoal)}
-.mo .story.tan .scene img{object-position:50% 50%}
 html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{object-position:68% 50%}
-@media (max-width:1100px){
-  .mo .story.tan .scene img{object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(#0000,#000 9%);mask-image:linear-gradient(#0000,#000 9%)}
+.mo .story.tan .story-stage{--px:calc(max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter))) + 6.6*clamp(50px,5vw,92px) + max(40px,3.2vw))}
+@media (max-width:1100px) and (orientation:landscape){.mo .story.tan .story-stage{--px:calc(var(--gutter) + 6.6*min(5vw,10vh) + max(28px,4vw))}}
+@media (min-width:1101px),(orientation:landscape){
+  .mo .story.tan .scene{left:var(--px);container-type:size}
+  .mo .story.tan .scene img{--iw:max(100cqw,233.24cqh);object-fit:cover;object-position:clamp(calc(100cqw - var(--iw)),calc(50cqw - var(--u,.69)*var(--iw)),0px) 50%;-webkit-mask-image:none;mask-image:none}
+  .mo .story.tan .scene[data-i="0"] img{--u:.65}
+  .mo .story.tan .scene[data-i="2"] img{--u:.67}        /* a little right of her middle: a tight screen crops her elbow at the edge, never the phone beside the words */
 }
-@media (max-width:1100px) and (orientation:landscape){.mo .story.tan .scene img{object-position:50% 50%;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:1100px) and (orientation:portrait){
+  .mo .story.tan .scene img{object-fit:cover;object-position:50% 42%;-webkit-mask-image:none;mask-image:none}
+}
 
 /* ---------------- 3 Who we serve: V1's U with its two pictures; the six audiences on a wheel that works like the flywheel ---------------- */
 .serve h2{margin-top:14px}
