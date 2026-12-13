@@ -1,5 +1,5 @@
 /* Every movement here has one job. If it has no job, it does not move.
-   1 Doorway   the U is a door: it opens on the women the mission is about (12/12: the three women, framed, where the U was)
+   1 Doorway   the U is a door: it opens on the women the mission is about (12/13: the three women, filling the section)
    1b Story    each picture opens as its words are read: on courts, in companies, in culture
    1c Numbers  a film (film.js): the spheres, then the nine steps of the plan target
    2 Divisions the line runs from ASSET-U to each division, and that division opens
@@ -19,7 +19,6 @@ function split(el){
     else if(c.nodeType===1&&c.tagName!=='SUP')walk(c)})})(el);
   return el._w=list;
 }
-function navH(){return $('.nav').offsetHeight}
 var mm=gsap.matchMedia(),built=false;
 mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',small:'(max-width:1100px) and (prefers-reduced-motion:no-preference)'},function(ctx){
   if(built)return;built=true;                       /* rotating a tablet falls back to the still layout */
@@ -28,27 +27,9 @@ mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',smal
 
   /* 1. Doorway */
   var opening=$('.opening'),door=$('.door'),counter=$('.hero .u-counter'),beats=$$('.door .beat').map(split),k=null;
-  function box(){
+  function box(){                                    /* the U's opening, measured against the section it opens on (the picture is placed by v3.css) */
     var a=counter.getBoundingClientRect(),o=door.getBoundingClientRect();
-    k={t:Math.max(0,a.top-o.top),l:a.left-o.left,r:o.right-a.right,b:Math.max(0,o.bottom-a.bottom),w:a.width};
-    /* the framed picture: beside the words on a wide screen, as near the U as the words allow; under them on a phone */
-    var im=$('.door-img'),ar=(+im.getAttribute('height')||1013)/(+im.getAttribute('width')||1800);
-    var wrap=$('.door .wrap'),wr=wrap.getBoundingClientRect(),gut=parseFloat(getComputedStyle(wrap).paddingLeft)||20,right=o.right-wr.right+gut;
-    var big=$('.door .big').getBoundingClientRect(),w,cx,top=null;
-    if(!small){
-      var minX=big.right-o.left+Math.max(32,innerWidth*.03),maxX=o.width-right;
-      w=Math.min(maxX-minX,780,door.clientHeight*.64/ar);
-      cx=Math.max(minX+w/2,Math.min(maxX-w/2,k.l+k.w/2));
-    }else if(innerWidth>innerHeight&&innerWidth>700){ /* tablet on its side: picture beside the words, not under them */
-      var tr=Math.max.apply(null,$$('.door .w').map(function(x){return x.getBoundingClientRect().right}))-o.left+24;
-      w=Math.min(o.width-right-tr,(door.clientHeight-navH()-48)/ar);cx=o.width-right-w/2;
-    }else{
-      top=big.bottom-o.top+22;
-      w=Math.min(wr.width-2*gut,(door.clientHeight-top-20)/ar,720);cx=o.width/2;
-    }
-    door.style.setProperty('--cx',cx+'px');door.style.setProperty('--imgw',Math.max(160,w)+'px');
-    door.style.setProperty('--imgtop',top===null?'50%':top+'px');door.style.setProperty('--imgy',top===null?'-50%':'0px');
-    return k;
+    return k={t:Math.max(0,a.top-o.top),l:a.left-o.left,r:o.right-a.right,b:Math.max(0,o.bottom-a.bottom),w:a.width};
   }
   var q={crack:0,open:0};
   function paint(){
