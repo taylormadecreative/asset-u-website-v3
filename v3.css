@@ -193,24 +193,23 @@ html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{obje
   .mo .story.tan .scene img{object-fit:cover;object-position:50% 42%;-webkit-mask-image:none;mask-image:none}
 }
 
-/* ---------------- 3 Who we serve: V1's U with its two pictures; the six audiences on a wheel that works like the flywheel ---------------- */
+/* ---------------- 3 Who we serve: V1's U with its two pictures; the six audiences on V1's white cards ---------------- */
 .serve h2{margin-top:14px}
-/* row 2 keeps row 1's columns (V1's .serve .wrap grid): the wheel under the U, the list under the words */
-.serve .sv-aud{margin-top:clamp(48px,6vw,96px)}
-.sv-aud .fw-wheel svg{width:min(100%,500px)}
-/* the six keep their white cards (Nelson: "keep the colors the same"), and now behave like the flywheel's stages */
-.sv-aud .fw-list{margin:0;display:grid;gap:10px}
-.sv-aud .fw-li{background:#fff;border-radius:12px;padding-inline:20px}
-.sv-aud .fw-stage{min-height:56px;font-size:clamp(16.5px,1.25vw,19px)}
-.sv-aud .fw-desc{padding-bottom:16px}
-.sv-aud .fw-desc .pend{font-size:15.5px}
-.sv-aud .fw-node text{font-size:16px;letter-spacing:.07em}
-.sv-aud .fw-core-t{font-size:28px;letter-spacing:.03em}
-.sv-aud .fw-core-t .tm{font-size:13px;letter-spacing:0}
-/* one gold quarter of the ring, centred on the audience shown; it slides round to the next one by the shorter way */
-.sv-aud .fw-arc{stroke-dasharray:.25 .75;stroke-dashoffset:.125;transition:stroke-dashoffset .45s cubic-bezier(.77,0,.175,1)}
-@media (max-width:960px){.serve .sv-aud{row-gap:clamp(20px,4vw,32px)}.sv-aud .fw-wheel svg{width:min(100%,460px)}}
-@media (max-width:560px){.sv-aud .fw-wheel svg{width:calc(100% + 16px);margin-inline:-8px}.sv-aud .fw-node text{font-size:17px;letter-spacing:.04em}.sv-aud .fw-core-t{font-size:31px}.sv-aud .fw-core-t .tm{font-size:15px}}
+.serve .cards{list-style:none;padding:0;margin:clamp(28px,3vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.serve .cards li{background:#fff;border-radius:12px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;min-height:112px}
+.serve .cards b{font-weight:600;font-size:16.5px;line-height:1.3}
+.serve .cards .pend{font-size:14.5px;line-height:1.5}
+@media (max-width:1100px){.serve .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.serve .cards{grid-template-columns:minmax(0,1fr)}.serve .cards li{min-height:0}}
+/* the hover (12/13, Nelson: "just do a hover effect over the original cards"): pointing at an audience lights her card in the site's teal,
+   the way the flywheel lights a stage. Quick to light, a little slower to let go, so a sweep along a row reads as one movement. */
+@media (hover:hover) and (pointer:fine){
+  .serve .cards li{transition:background-color .32s ease}
+  .serve .cards b,.serve .cards .pend{transition:color .32s ease}
+  .serve .cards li:hover{background:var(--teal-d);transition-duration:.16s}
+  .serve .cards li:hover b{color:#fff;transition-duration:.16s}
+  .serve .cards li:hover .pend{color:var(--bone);transition-duration:.16s}
+}
 
 /* ---------------- How we do it, the numbers: three transitions on one screen ---------------- */
 /* the stage colour is taken from the rendered floor so the picture has no edge; its top meets the tan above it */
@@ -297,7 +296,7 @@ html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{obje
 .fw-on .fw-node{cursor:pointer}
 @media (max-width:960px){.fw-grid{grid-template-columns:minmax(0,1fr)}.fw-wheel{order:-1}.fw-wheel svg{width:min(100%,420px)}}
 @media (max-width:560px){.fw-node text{font-size:18px;letter-spacing:.04em}.fw-core-t{font-size:28px}}
-@media (prefers-reduced-motion:reduce){.fw-dw,.fw-arc,.sv-aud .fw-arc,.fw-node circle,.fw-stage::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.fw-dw,.fw-arc,.fw-node circle,.fw-stage::before{transition:none}}
 .fw-still .fw-dw,.fw-still .fw-dw>div,.fw-still .fw-arc,.fw-still .fw-stage::before,.fw-still .fw-node circle{transition:none!important}
 
 /* ---------------- 5 What we do: one flywheel, four divisions, and the portfolio of brands ---------------- */
@@ -355,20 +354,30 @@ dialog.hold::backdrop{background:rgb(36 31 33/.55)}
 .hold h2{font-size:clamp(28px,3vw,40px);margin-top:14px}
 .hold .btn{margin-top:26px}
 
-/* ---------------- 6 Micro Masterclass: V1's two-column layout, no dark card ---------------- */
-.ec .two{margin-top:0;align-items:stretch;gap:clamp(28px,4vw,64px)}
+/* ---------------- 6 Micro Masterclass: V1's two-column layout, no dark card ----------------
+   12/13 (Nelson: "ok but it could look better"): the teaching picture is the section's other half: full height, running off the right edge
+   with a clean straight edge (as the story's pictures do), sharp on Retina. The white quote box goes: the quote takes the founder quote's style. */
+.ec{overflow-x:clip}
+.ec .two{margin-top:0;align-items:center;gap:clamp(28px,4vw,64px)}
 .ec .two>.a{background:none;color:var(--charcoal);padding:0}
 .ec .two h2{margin-top:12px}
 .ec .two p{max-width:46ch}
-.ec-q{margin:clamp(22px,2.6vw,32px) 0 0;background:#fff;border-radius:12px;padding:clamp(18px,2vw,26px) clamp(20px,2.2vw,28px);width:100%;max-width:560px}
+.ec-q{margin:clamp(26px,3vw,38px) 0 0;border-left:4px solid var(--teal-d);padding:2px 0 2px clamp(18px,2vw,30px);max-width:46ch}
 .ec-q blockquote{margin:0}
-.ec-q blockquote p{margin:0;font-size:clamp(16px,1.3vw,19px)}
-.ec-q figcaption{margin-top:6px;font-size:14px;color:#5f554c}
-.ec .btn{margin-top:clamp(22px,2.6vw,32px)}
-.two .vid{position:relative;display:block;overflow:hidden;min-height:340px;border-radius:12px;background:#d9cdbd}
-.two .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-@media (hover:hover) and (pointer:fine){.two .vid:hover img{transform:scale(1.03)}}
-@media (max-width:1100px){.two .vid{min-height:0;width:100%;align-self:start}.two .vid img{position:static;display:block;width:100%;height:auto}}
+.ec-q blockquote p{margin:0;font-size:clamp(18px,1.55vw,23px);line-height:1.55}
+.ec-q figcaption{margin-top:14px;font-size:15px;color:#4d4540}
+.ec-q figcaption b{font-weight:600}
+.ec .btn{margin-top:clamp(26px,3vw,38px)}
+/* the picture fills its column, the section's padding above and below it, and the margin out to the right edge of the screen */
+.ec .two .vid{position:relative;display:block;overflow:hidden;align-self:stretch;background:#d9cdbd;
+  margin-block:calc(-1*var(--pad));margin-right:calc(-1*(max(0px,(100vw - 1360px)/2) + var(--gutter)))}
+.ec .two .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 30%}
+/* stacked (tablet upright, phone): words first, then the picture edge to edge to the bottom of the section */
+@media (max-width:960px){
+  .ec .two{gap:clamp(36px,7vw,56px)}
+  .ec .two .vid{align-self:start;margin:0 calc(-1*var(--gutter)) calc(-1*var(--pad));aspect-ratio:4/3}
+}
+@media (max-width:560px){.ec .two .vid{aspect-ratio:1/1}}
 
 /* ---------------- Leadership: the CEO, then twelve of the team ---------------- */
 .ld h2{margin-top:14px}
