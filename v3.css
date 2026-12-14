@@ -173,21 +173,23 @@ html:not(.mo) .door .wrap{width:100%}            /* a grid item with auto margin
 .mo .story.tan .wrap{max-width:none;padding-inline:max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter)))}
 .story.tan .sub{max-width:34ch}
 .story.tan .say-in{max-width:16ch}
-/* the words sit on the plain tan page and each picture starts at a clean edge beside them (12/13: Nelson, "the text is hard
-   to read on this background", then "i do not like the transparency gradient"). The edge (--px) is where the longest line,
-   "and in culture.", ends (6.6 times its type size past the margin) plus a gap. The pictures are very wide (2.33:1), so the panel
-   shows under half of each: each is slid so its woman (--u across the picture) stands in the middle of the panel, never past
-   either end of the picture, and opens from there. Phones and tablets held upright keep words above, picture below. */
-.mo .story.tan .say-l{color:#76685b}
+/* each picture fills the screen, edge to edge, no veil (12/13: Nelson, "i like seeing the full images", then "use the cleared
+   ones": the gym and studio pictures were cleared so a plain wall and floor sit behind the words). The pictures
+   are very wide (2.33:1), so the screen shows their right part, as V1 did, but each woman is kept clear of the words: --px is
+   where the longest line, "and in culture.", ends (6.6 times its type size past the margin) plus a gap, and --ul is how far
+   across the picture her nearest point is (the athlete's knee, the executive's elbow, the creator's phone). When she would
+   reach the words, the picture slides right until she starts at --px, never past its own left edge. motion.js opens each
+   picture from its woman. Phones and tablets held upright keep words above, picture below. */
+.mo .story.tan .say-l{color:rgb(36 31 33/.72)}          /* the lines not yet read: about 3:1 on the gym floor, the darkest place behind them */
 .mo .story.tan .say-l.on{color:var(--charcoal)}
 html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{object-position:68% 50%}
 .mo .story.tan .story-stage{--px:calc(max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter))) + 6.6*clamp(50px,5vw,92px) + max(40px,3.2vw))}
 @media (max-width:1100px) and (orientation:landscape){.mo .story.tan .story-stage{--px:calc(var(--gutter) + 6.6*min(5vw,10vh) + max(28px,4vw))}}
 @media (min-width:1101px),(orientation:landscape){
-  .mo .story.tan .scene{left:var(--px);container-type:size}
-  .mo .story.tan .scene img{--iw:max(100cqw,233.24cqh);object-fit:cover;object-position:clamp(calc(100cqw - var(--iw)),calc(50cqw - var(--u,.69)*var(--iw)),0px) 50%;-webkit-mask-image:none;mask-image:none}
-  .mo .story.tan .scene[data-i="0"] img{--u:.65}
-  .mo .story.tan .scene[data-i="2"] img{--u:.67}        /* a little right of her middle: a tight screen crops her elbow at the edge, never the phone beside the words */
+  .mo .story.tan .scene{container-type:size}
+  .mo .story.tan .scene img{--iw:max(100cqw,233.333cqh);object-fit:cover;object-position:clamp(calc(100cqw - var(--iw)),calc(var(--px) - var(--ul,.575)*var(--iw)),0px) 50%;-webkit-mask-image:none;mask-image:none}
+  .mo .story.tan .scene[data-i="0"] img{--ul:.535}
+  .mo .story.tan .scene[data-i="2"] img{--ul:.51}
 }
 @media (max-width:1100px) and (orientation:portrait){
   .mo .story.tan .scene img{object-fit:cover;object-position:50% 42%;-webkit-mask-image:none;mask-image:none}

@@ -50,7 +50,14 @@ mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',smal
   d.addEventListener('click',ab);
 
   /* 1b. Value story: each picture opens, like the doorway, as its words are read; it opens on the woman in it */
-  var story=$('.story'),sc=$$('.story .scene'),lines=$$('.say-l'),cxs=[.5,.5,.5];           /* each woman stands in the middle of her picture's panel (v3.css) */
+  var story=$('.story'),sc=$$('.story .scene'),lines=$$('.say-l'),cxs=[.5,.5,.5],mid=[.645,.69,.67];   /* mid: each woman's middle, across her picture */
+  function aim(){                                     /* where each woman stands on screen, after v3.css slides her picture clear of the words */
+    var wide=matchMedia('(min-width:1101px),(orientation:landscape)').matches;
+    sc.forEach(function(el,i){
+      var im=$('img',el),W=el.clientWidth,H=el.clientHeight,o=im?parseFloat(getComputedStyle(im).objectPosition):NaN;
+      cxs[i]=wide&&W&&!isNaN(o)?Math.min(.92,Math.max(.08,(o+mid[i]*Math.max(W,H*7/3))/W)):.5;
+    });
+  }
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function door2(el,p,c){
     el.classList.toggle('open',p>0);if(p<=0)return;
@@ -59,7 +66,7 @@ mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',smal
     el.style.clipPath='inset(0% '+r+'% 0% '+l+'% round 0px 0px '+q+'px '+q+'px)';
   }
   function room(){if(small){var st=$('.story-stage').getBoundingClientRect(),sy=$('.say').getBoundingClientRect();$('.story-stage').style.setProperty('--th',Math.round(sy.bottom-st.top+14)+'px')}}
-  room();ScrollTrigger.create({trigger:story,start:function(){return 'top '+$('.nav').offsetHeight+'px'},end:'bottom bottom',invalidateOnRefresh:true,onUpdate:tell,onRefresh:function(s){room();tell(s)}});
+  room();aim();ScrollTrigger.create({trigger:story,start:function(){return 'top '+$('.nav').offsetHeight+'px'},end:'bottom bottom',invalidateOnRefresh:true,onUpdate:tell,onRefresh:function(s){room();aim();tell(s)}});
   function tell(s){
     var p=s.progress,a=(p-.26)/.2,b=(p-.62)/.2;
     door2(sc[1],Math.max(0,Math.min(1,a)),cxs[1]);door2(sc[2],Math.max(0,Math.min(1,b)),cxs[2]);
