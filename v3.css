@@ -144,11 +144,16 @@ body{background:var(--white)}
 .door .big.mission,.mo.small .door .big.mission{font-size:var(--fs);line-height:1.12;max-width:var(--tw)}
 .door .big.mission .beat{display:inline}
 .door-pic{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size}
+.door-pic img,.door-film{--u:calc(100cqh - var(--t0));--h:min(calc((100vw - var(--tr) - var(--g) - var(--mr))/.96),calc(var(--u)*.89/.57));--top:max(calc(100cqh - var(--h)),calc(var(--t0) + .06*var(--u) - .28*var(--h)))}
 .door-pic img{position:absolute;width:auto;max-width:none;
-  --u:calc(100cqh - var(--t0));--h:min(calc((100vw - var(--tr) - var(--g) - var(--mr))/.96),calc(var(--u)*.89/.57));
-  height:var(--h);right:calc(var(--mr) - .06*var(--h));top:max(calc(100cqh - var(--h)),calc(var(--t0) + .06*var(--u) - .28*var(--h)));
+  height:var(--h);right:calc(var(--mr) - .06*var(--h));top:var(--top);
   -webkit-mask-image:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9%);mask-composite:intersect}
+/* the pose film sits on the part of the picture its frames were cut from (the right 77.8%, the lower 87.5%); its left and top edges melt into the still's plain wall */
+.door-film{position:absolute;display:none;height:calc(.875*var(--h));width:calc(1.55556*var(--h));right:calc(var(--mr) - .06*var(--h));top:calc(var(--top) + .125*var(--h));
+  -webkit-mask-image:linear-gradient(90deg,#0000,#000 9%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#0000,#000 9%),linear-gradient(#0000,#000 9%);mask-composite:intersect}
+.door-film.on{display:block}
 html:not(.mo) .door{min-height:max(560px,calc(100svh - var(--nav)));display:grid;align-items:center}
 html:not(.mo) .door .wrap{width:100%}            /* a grid item with auto margins shrinks to its words and centres; keep it full width */
 @media (max-width:1100px) and (orientation:landscape){
@@ -157,6 +162,7 @@ html:not(.mo) .door .wrap{width:100%}            /* a grid item with auto margin
 @media (max-width:1100px) and (orientation:portrait){
   .door .big.mission,.mo.small .door .big.mission{font-size:clamp(26px,6.6vw,44px);max-width:none}
   .door-pic img{top:auto;right:auto;bottom:0;left:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(#0000,#000 9%);mask-image:linear-gradient(#0000,#000 9%)}
+  .door-film.on{display:none}
   html:not(.mo) .door{min-height:max(640px,100svh);align-items:start}
 }
 .who{padding-block:clamp(40px,5vw,80px) var(--pad)}
@@ -229,9 +235,14 @@ html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{obje
 .film-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(5px,.9vw,14px);height:clamp(220px,28vw,380px)}
 .film-bars li{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;height:100%}
 .film-bars b{display:block;text-align:center;white-space:nowrap;font:600 clamp(10px,1.05vw,16px)/1.1 var(--body);letter-spacing:-.01em;margin-bottom:8px;font-variant-numeric:tabular-nums}
-.film-bars i{display:block;height:calc(var(--h)*(100% - 52px));min-height:14px;background:#A59480;border-radius:999px 999px 0 0;transform-origin:50% 100%}
+.film-bars i{display:flex;flex-direction:column;height:calc(var(--h)*(100% - 52px));min-height:14px}
+/* 12/15: the bars are the glass of the ball film (Blender, gap-film/bars.py): a rounded cap that keeps its shape, and a body that stretches */
+.film-bars i::before,.film-bars i::after{content:"";display:block;background-repeat:no-repeat;background-size:100% 100%}
+.film-bars i::before{flex:none;padding-top:61.88%;background-image:url(img/film/bar-cap.webp)}
+.film-bars i::after{flex:1 1 0;min-height:0;margin-top:-1px;background-image:url(img/film/bar-body.webp)}
 .film-bars span{display:block;text-align:center;font-size:clamp(11px,.95vw,14px);color:#6d6258;margin-top:8px}
-.film-bars li:last-child i{background:var(--film-teal)}
+.film-bars li:last-child i::before{background-image:url(img/film/bar-cap-teal.webp)}
+.film-bars li:last-child i::after{background-image:url(img/film/bar-body-teal.webp)}
 .film-bars li:last-child b{color:var(--film-teal)}
 .film-cnt{align-self:center}
 .film-count{font:400 clamp(60px,8.6vw,148px)/.92 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -245,9 +256,10 @@ html:not(.mo) .story .scene img,html:not(.mo) .story .scene[data-i="2"] img{obje
 .film-on .film-chart{position:absolute;left:0;right:0;bottom:clamp(16px,4.2cqh,52px);margin:0 auto;width:100%}
 .film-on .film-bars{height:clamp(150px,37cqh,380px)}
 .film-on .film-count{font-size:clamp(54px,min(8.6cqw,14.5cqh),148px)}
-.film-on .film-bars i{transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* a glass bar rises out of the baseline whole (a squashed dome would not read as glass): it slides up while its window stays on the baseline */
+.film-on .film-bars i{transform:translateY(100%);clip-path:inset(0 0 100% 0);transition:transform .6s cubic-bezier(.2,.7,.2,1),clip-path .6s cubic-bezier(.2,.7,.2,1)}
 .film-on .film-bars b,.film-on .film-bars span{opacity:0;transition:opacity .35s ease}
-.film-on .film-bars li.up i{transform:none}
+.film-on .film-bars li.up i{transform:none;clip-path:inset(0 0 0 0)}
 .film-on .film-bars li.up b,.film-on .film-bars li.up span{opacity:1}
 @media (max-width:900px){
   .film-chart{grid-template-columns:minmax(0,1fr)}
@@ -470,3 +482,13 @@ dialog.nlp[open]{display:block}
 @media (max-width:560px){.m-lib-grid{grid-template-columns:minmax(0,1fr)}}
 .mml .m-news .au-form{background:none;padding:0;max-width:none}
 .mml .m-news .f-foot{flex-direction:column;align-items:flex-start}
+
+/* 12/15, his notes on the closing U: "this U should be the same U as their branding and same color", then
+   "the U is too big it doesn't fit the frame and keep the shimmer i don't want to change too much and they were cool with it".
+   So: the same logo U and the same shimmer line as V1 (drawn on scroll, motion.js; glint, site.js), but the whole U now fits
+   inside the screen beside the words, and its fill is the logo's own colour (#A69581) instead of a 7% ghost.
+   Under 1101px nothing changes (the V1 ghost U behind the words). */
+@media (min-width:1101px){
+  .connect .mark{top:var(--pad);right:max(var(--gutter),calc(50vw - 680px + var(--gutter)));height:min(calc(100% - var(--pad)*2),calc(100vh - var(--nav) - var(--pad) - 56px),600px)}
+  .connect .mark:not(.ln-u){opacity:1}
+}

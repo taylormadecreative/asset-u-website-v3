@@ -4,6 +4,7 @@
    Without this script, with motion turned off, or on a data-saving connection, the page keeps its stills and the whole chart. */
 (function(){
 var film=document.querySelector('.film');if(!film)return;
+var ver=(document.currentScript&&(document.currentScript.src.split('?')[1]||''));ver=ver?'?'+ver:'';   /* the page version, so a new set of pictures is never served from an old cache */
 var conn=navigator.connection;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||(conn&&conn.saveData)||!window.CSS||!CSS.supports('width','1cqw')||!('IntersectionObserver' in window))return;
 var $=function(s){return film.querySelector(s)};
@@ -16,7 +17,7 @@ var small=matchMedia('(max-width:760px)').matches,pre=small?'m-':'d-';
 var counts=(film.getAttribute(small?'data-m':'data-d')||'').split(',').map(Number),N={},ok=true;
 CLIPS.forEach(function(k,i){N[k]=counts[i];if(!(N[k]>1))ok=false});if(!ok)return;
 var STEPS=(film.getAttribute('data-steps')||'').split(',').map(Number).filter(function(v){return v>0});
-if(small){cv.width=560;cv.height=315}
+if(small){cv.width=960;cv.height=540}
 var at=0,start={},len={};
 SEG.forEach(function(s){s[2]=at;if(s[0]!=='hold'){start[s[0]]=at;len[s[0]]=s[1]}at+=s[1]});
 var TOTAL=at;
@@ -26,7 +27,7 @@ var imgs={},queue=[],active=0,begun=false;
 CLIPS.forEach(function(k){imgs[k]=[]});
 function load(k,i){active++;var im=new Image();im.decoding='async';
   im.onload=im.onerror=function(){active--;if(im.naturalWidth){imgs[k][i]=im;if(live)ask()}pump()};
-  im.src='img/film/'+k+'/'+pre+('00'+(i+1)).slice(-3)+'.webp'}
+  im.src='img/film/'+k+'/'+pre+('00'+(i+1)).slice(-3)+'.webp'+ver}
 function pump(){while(active<6&&queue.length){var q=queue.shift();load(q[0],q[1])}}
 function begin(){if(begun)return;begun=true;CLIPS.forEach(function(k){for(var i=0;i<N[k];i++)queue.push([k,i])});pump()}
 function first(k,i){for(var j=0;j<queue.length;j++)if(queue[j][0]===k&&queue[j][1]===i){queue.unshift(queue.splice(j,1)[0]);pump();return}}
