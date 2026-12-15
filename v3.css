@@ -383,6 +383,10 @@ dialog.hold::backdrop{background:rgb(36 31 33/.55)}
 
 /* ---------------- Leadership: the CEO, then twelve of the team ---------------- */
 .ld h2{margin-top:14px}
+/* 12/15: the team photo is back under the heading (as before the 12/12 deck); it opens top to bottom like it did then; clean edge, the cards' 8px corners */
+.group-pic{margin:clamp(32px,4vw,56px) 0 0;overflow:hidden;border-radius:8px;background:#d9cdbd}
+.group-pic img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){.js .group-pic{clip-path:inset(0 0 100% 0 round 8px);transition:clip-path 1.3s cubic-bezier(.77,0,.175,1)}.js .group-pic.in{clip-path:inset(0 round 8px)}}
 .ld-grid{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);margin-top:clamp(32px,4vw,56px);align-items:start}
 .ceo{background:#fff;border-radius:12px;padding:clamp(16px,1.6vw,22px)}
 .ceo .fpic{min-height:0;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#d9cdbd}
